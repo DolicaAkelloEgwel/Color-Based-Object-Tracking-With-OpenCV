@@ -25,5 +25,5 @@ dev = [
 ]
 
 [project.scripts]
-colour-tracking = "colour_tracking.cli:main"
 colour-picker = "colour_tracking.colour_picker:main"
+colour-tracker = "colour_tracking.cli:main"
