@@ -4,36 +4,12 @@ import yaml
 
 WIN_NAME = "image"
 
-points = []
-
 vs = cv2.VideoCapture(0)
 
 
-def get_point(event, x, y, flags, params):
-    global points
+def save_hsv_at_point(event, x, y, flags, params):
+
     if event == cv2.EVENT_LBUTTONDOWN:
-        print("Clicked")
-        points.append((x, y))
-
-
-while True:
-
-    rval, frame = vs.read()
-
-    if frame is None:
-        break
-
-    cv2.namedWindow(WIN_NAME)
-    cv2.setMouseCallback(WIN_NAME, get_point)
-    cv2.imshow(WIN_NAME, frame)
-
-    key = cv2.waitKey(1) & 0xFF
-    if key == ord("q"):
-        break
-
-    if points:
-
-        x, y = points[-1]
         image_hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
         pixel = image_hsv[y, x]
 
@@ -51,6 +27,20 @@ while True:
         with open("config.yaml", "w") as f:
             yaml.dump(hsv_range, f)
 
-        points.clear()
+        print("Saved the HSV range to config.yaml:", hsv_range)
+
+
+while True:
+    rval, frame = vs.read()
+    if frame is None:
+        break
+
+    cv2.namedWindow(WIN_NAME)
+    cv2.setMouseCallback(WIN_NAME, save_hsv_at_point)
+    cv2.imshow(WIN_NAME, frame)
+
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        break
 
 cv2.destroyAllWindows()
