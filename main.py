@@ -1,5 +1,6 @@
 # import the necessary packages
 import argparse
+import sys
 import time
 from collections import deque
 from os import path
@@ -10,15 +11,15 @@ import numpy as np
 import yaml
 
 from colour_range import (
-    ColourRange,
-    RED,
+    BLACK,
     BLUE,
-    YELLOW,
     GREEN,
     ORANGE,
-    BLACK,
-    WHITE,
     PURPLE,
+    RED,
+    WHITE,
+    YELLOW,
+    ColourRange,
 )
 
 CONFIG_FILE = "config.yaml"
@@ -83,7 +84,7 @@ elif path.exists(CONFIG_FILE):
     colour = ColourRange(tuple(colour["lower"]), tuple(colour["upper"]))
 else:
     print("Unable to run. No config file and no predefined colour chosen.")
-    exit()
+    sys.exit()
 
 # list of tracked points
 pts = deque(maxlen=args["trace_length"])
@@ -91,7 +92,6 @@ pts = deque(maxlen=args["trace_length"])
 # if a video path was not supplied, grab the reference
 # to the webcam
 if not args.get("video"):
-
     vs = cv2.VideoCapture(0)
     vs.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     vs.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
