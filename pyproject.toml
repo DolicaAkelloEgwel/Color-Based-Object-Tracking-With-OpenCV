@@ -1,17 +1,29 @@
 [project]
-name = "color-based-ball-tracking-with-opencv"
+name = "colour-tracking"
 version = "0.1.0"
+description = "Add your description here"
 readme = "README.md"
+authors = [
+    { name = "Akello (234.48:4)", email = "43887608+DolicaAkelloEgwel@users.noreply.github.com" }
+]
 requires-python = ">=3.11"
 dependencies = [
     "imutils>=0.5.4",
-    "numpy>=2.4.4",
-    "opencv-python>=4.13.0.92",
+    "numpy>=2.4.6",
+    "opencv-python>=5.1.0.95",
     "pyaml>=26.7.0",
 ]
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
     "ruff>=0.17.6",
 ]
+
+[project.scripts]
+colour-tracking = "colour_tracking.cli:main"
+colour-picker = "colour_tracking.colour_picker:main"

@@ -21,7 +21,7 @@ def _contour_to_coloured_object(cnt: np.ndarray) -> ColouredObject:
     return ColouredObject(x_centre, y_center, radius)
 
 
-def get_coloured_objects(
+def get_all_coloured_objects(
     frame: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
 ) -> list[ColouredObject]:
 
@@ -43,5 +43,5 @@ def get_coloured_objects(
 def get_largest_coloured_object(
     frame: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
 ) -> ColouredObject | None:
-    coloured_objects = get_coloured_objects(frame, lower_hsv, upper_hsv)
+    coloured_objects = get_all_coloured_objects(frame, lower_hsv, upper_hsv)
     return max(coloured_objects, key=lambda co: co.radius, default=None)

@@ -1,4 +1,3 @@
-# import the necessary packages
 import argparse
 import sys
 import time
@@ -8,7 +7,8 @@ from os import path
 import cv2
 import numpy as np
 import yaml
-from colour_range import (
+
+from src.colour_tracking.colour_range import (
     BLACK,
     BLUE,
     GREEN,
@@ -19,8 +19,7 @@ from colour_range import (
     YELLOW,
     ColourRange,
 )
-
-from colour_tracker import get_largest_coloured_object
+from src.colour_tracking.colour_tracker import get_largest_coloured_object
 
 CONFIG_FILE = "config.yaml"
 
