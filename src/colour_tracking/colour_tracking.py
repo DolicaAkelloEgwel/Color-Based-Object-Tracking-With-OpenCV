@@ -8,7 +8,7 @@ import numpy as np
 class ColouredObject(NamedTuple):
     x: int
     y: int
-    radius: int
+    radius: float
 
 
 def _contour_to_coloured_object(cnt: np.ndarray) -> ColouredObject:
@@ -22,10 +22,10 @@ def _contour_to_coloured_object(cnt: np.ndarray) -> ColouredObject:
 
 
 def get_all_coloured_objects(
-    frame: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
+    image: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
 ) -> list[ColouredObject]:
 
-    blurred = cv2.GaussianBlur(frame, (11, 11), 0)
+    blurred = cv2.GaussianBlur(image, (11, 11), 0)
     hsv = cv2.cvtColor(blurred, cv2.COLOR_BGR2HSV)
 
     mask = cv2.inRange(hsv, lower_hsv, upper_hsv)
@@ -35,13 +35,11 @@ def get_all_coloured_objects(
     cnts = cv2.findContours(mask.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     cnts = imutils.grab_contours(cnts)
 
-    if len(cnts) > 0:
-        return [_contour_to_coloured_object(cnt) for cnt in cnts]
-    return []
+    return [_contour_to_coloured_object(cnt) for cnt in cnts]
 
 
 def get_largest_coloured_object(
-    frame: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
+    image: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
 ) -> ColouredObject | None:
-    coloured_objects = get_all_coloured_objects(frame, lower_hsv, upper_hsv)
+    coloured_objects = get_all_coloured_objects(image, lower_hsv, upper_hsv)
     return max(coloured_objects, key=lambda co: co.radius, default=None)
