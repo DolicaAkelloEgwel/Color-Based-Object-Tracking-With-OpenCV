@@ -12,13 +12,14 @@ class ColouredObject(NamedTuple):
 
 
 def _contour_to_coloured_object(cnt: np.ndarray) -> ColouredObject:
-    """
-    Extracts position and size information from a contour.
+    """Extracts position and size information from a contour.
 
-    Args: cnt (np.ndarray): An OpenCV contour describing a detected region.
+    Args:
+        cnt (np.ndarray): An OpenCV contour describing a detected region.
 
-    Returns: ColouredObject: A representation of the detected coloured object
-    containing its centre coordinates and radius.
+    Returns:
+        ColouredObject: A representation of the detected coloured object
+            containing its centre coordinates and radius.
     """
     _, radius = cv2.minEnclosingCircle(cnt)
     M = cv2.moments(cnt)
@@ -31,7 +32,20 @@ def _contour_to_coloured_object(cnt: np.ndarray) -> ColouredObject:
 def get_all_coloured_objects(
     image: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
 ) -> list[ColouredObject]:
+    """Finds all the objects in the image within a specified HSV colour range.
 
+    Args:
+        image (np.ndarray): An image in RGB format.
+        lower_hsv (tuple[int, int, int]): The lower HSV bound used for colour
+            detection.
+        upper_hsv (tuple[int, int, int]): The upper HSV bound used for colour
+            detection.
+
+    Returns:
+        list[ColouredObject]: A list of detection objects. Each object contains
+            the center coordinates and radius. If no objects in the colour
+            range are found then an empty list is returned.
+    """
     blurred = cv2.GaussianBlur(image, (11, 11), 0)
     hsv = cv2.cvtColor(blurred, cv2.COLOR_BGR2HSV)
 
