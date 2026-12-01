@@ -63,7 +63,7 @@ def main():
         """
         if event == cv2.EVENT_LBUTTONDOWN:
             image_hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
-            hue, sat, val = [int(val) for val in image_hsv[y, x]]
+            hue, sat, val = [int(channel) for channel in image_hsv[y, x]]
 
             lower = [
                 _wrap_hue(hue, -HUE_TOLERANCE),
@@ -80,8 +80,8 @@ def main():
             cv2.imshow("mask", image_mask)
 
             hsv_range = {
-                "upper": [int(val) for val in upper],
-                "lower": [int(val) for val in lower],
+                "upper": [int(channel) for channel in upper],
+                "lower": [int(channel) for channel in lower],
             }
 
             with open("config.yaml", "w") as f:
