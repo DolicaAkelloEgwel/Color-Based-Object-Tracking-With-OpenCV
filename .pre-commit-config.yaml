@@ -8,3 +8,9 @@ repos:
       args: [ --fix ]
     # Run the formatter.
     - id: ruff-format
+- repo: https://github.com/jsh9/format-docstring
+  rev: 0.4.1
+  hooks:
+    - id: format-docstring
+      name: Format docstrings in .py files
+      args: [--docstring-style=numpy, --line-length=79]
