@@ -12,7 +12,14 @@ class ColouredObject(NamedTuple):
 
 
 def _contour_to_coloured_object(cnt: np.ndarray) -> ColouredObject:
+    """
+    Extracts position and size information from a contour.
 
+    Args: cnt (np.ndarray): An OpenCV contour describing a detected region.
+
+    Returns: ColouredObject: A representation of the detected coloured object
+    containing its centre coordinates and radius.
+    """
     _, radius = cv2.minEnclosingCircle(cnt)
     M = cv2.moments(cnt)
     x_centre = int(M["m10"] / M["m00"])
