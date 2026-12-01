@@ -42,7 +42,7 @@ def get_all_coloured_objects(
             detection.
 
     Returns:
-        list[ColouredObject]: A list of detection objects. Each object contains
+        list[ColouredObject]: A list of detected objects. Each object contains
             the center coordinates and radius. If no objects in the colour
             range are found then an empty list is returned.
     """
@@ -62,5 +62,20 @@ def get_all_coloured_objects(
 def get_largest_coloured_object(
     image: np.ndarray, lower_hsv: tuple[int, int, int], upper_hsv: tuple[int, int, int]
 ) -> ColouredObject | None:
+    """Finds the largest object in the image within a specified HSV colour
+    range.
+
+    Args:
+        image (np.ndarray): An image in RGB format.
+        lower_hsv (tuple[int, int, int]): The lower HSV bound used for colour
+            detection.
+        upper_hsv (tuple[int, int, int]): The upper HSV bound used for colour
+            detection.
+
+    Returns:
+        ColouredObject | None: The largest object matching the specified colour
+            range. Returned a ColouredObject with center coordinates and radius
+            attributes, or None if no matching objects were found.
+    """
     coloured_objects = get_all_coloured_objects(image, lower_hsv, upper_hsv)
     return max(coloured_objects, key=lambda co: co.radius, default=None)
