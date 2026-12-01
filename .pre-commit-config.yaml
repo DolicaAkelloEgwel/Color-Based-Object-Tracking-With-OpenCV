@@ -13,4 +13,4 @@ repos:
   hooks:
     - id: format-docstring
       name: Format docstrings in .py files
-      args: [--docstring-style=numpy, --line-length=79]
+      args: [--docstring-style=google, --line-length=79]
